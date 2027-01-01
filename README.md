@@ -273,6 +273,47 @@ The installation is PREMISE_INSTALL, or the folder above home. The workspace is 
 
 See the user manual for more details.
 
+## Locales
+
+The REPL can be used in the language you work in. Its locale decides the names of the functions you type, the help that (help) shows, and the words the REPL returns. A locale is named by its three-letter ISO 639-3 code, such as eng for English, spa for Spanish or cmn for Mandarin Chinese.
+
+The locales Premise offers are listed in the Languages section of cfg/locales.daicho, and setting reads them:
+
+```
+> (setting Locales Languages :Every)
+.: {eng cmn hin spa arb fra ben por ind urd rus deu jpn pcm mar vie tel swa hau kor tam yor amh orm tir nav san heb tur pnb tgl pes tha cre}
+```
+
+option reads and switches the session's locale. Under a locale the REPL reads that locale's words for Premise's names, and English as well, so each switch below is typed in the words of the locale it switches from: Mandarin Chinese, Hindi, Spanish, Arabic, Hebrew and Navajo, then back to English.
+
+```
+> (option locale)
+.: eng
+
+> (option locale cmn)
+.: cmn
+
+> (选项 语言区域 hin)
+.: hin
+
+> (विकल्प भाषा_क्षेत्र spa)
+.: spa
+
+> (opción idioma arb)
+.: arb
+
+                                      (heb خيار لغة_محلية) <
+                                                      heb :.
+
+                                     (nav אפשרות אזור_שפה) <
+                                                      nav :.
+
+> (tʼáá_bóhólníihii bizaad eng)
+.: eng
+```
+
+The first switch to a locale reads its .argot and .gloss files from providers/arg/ under its code. (option locales) lists the locales loaded so far, and (option locales clear) lets go of those no task is using. Each session keeps its own locale, and a task it starts takes the same one. To start in another locale, write it as :Locale in the [Defaults] section of workspace/cfg/premise.daicho.
+
 ## What's New in 3.4
 
 Beat — an unsigned 128-bit ordinal time value, written \@b{n}, for a position in a narrative sequence or a musical piece. A beat combines and compares only with another beat; convert a number with (beat n) first.
