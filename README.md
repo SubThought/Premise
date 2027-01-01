@@ -30,7 +30,7 @@ Example:
 
 ```
 C:\Program Files\subthought\3.4\premise> premise
-[Premise :Version 3.4 :Build "20261211.2000" :OS "Windows 11" :Edition Community]
+[Premise :Version {3 4 0} :Build "20261211.2000" :OS "Windows 11" :Edition Community]
 
 Enter expressions then press the [Enter] key twice. Type (grok "path/file") to read a
 file. For general information type (about), (copyright), (license). For general help
